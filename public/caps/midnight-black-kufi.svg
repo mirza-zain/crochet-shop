@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="midnight black kufi">
+  <defs>
+    <radialGradient id="dome-midnightblackkufi" cx="38%" cy="24%" r="80%">
+      <stop offset="0%" stop-color="#58595E"/>
+      <stop offset="55%" stop-color="#35363A"/>
+      <stop offset="100%" stop-color="#1C1D20"/>
+    </radialGradient>
+    <linearGradient id="band-midnightblackkufi" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#35363A"/>
+      <stop offset="100%" stop-color="#1C1D20"/>
+    </linearGradient>
+    
+    <pattern id="stitch-midnightblackkufi" width="26" height="20" patternUnits="userSpaceOnUse">
+      <path d="M1 2 Q13 16 13 18 Q13 16 25 2" fill="none" stroke="#7A7B80" stroke-width="2" stroke-linecap="round" opacity="0.38"/>
+      <path d="M-12 12 Q0 26 0 28 Q0 26 12 12" fill="none" stroke="#7A7B80" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+      <path d="M14 12 Q26 26 26 28 Q26 26 38 12" fill="none" stroke="#7A7B80" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="#EDEDEF"/>
+  <circle cx="300" cy="292" r="220" fill="#DCDDE0" opacity="0.55"/>
+  <circle cx="300" cy="292" r="220" fill="none" stroke="#35363A" stroke-width="1.5" stroke-opacity="0.16" stroke-dasharray="5 9"/>
+  <g fill="none" stroke="#35363A" stroke-opacity="0.16" stroke-width="2" stroke-linecap="round">
+    <path d="M76 140 q10 -12 20 0 q10 12 20 0"/>
+    <path d="M484 132 q10 -12 20 0 q10 12 20 0"/>
+    <path d="M66 456 q10 -12 20 0 q10 12 20 0"/>
+    <path d="M494 462 q10 -12 20 0 q10 12 20 0"/>
+  </g>
+  <ellipse cx="300" cy="468" rx="142" ry="18" fill="#1C1D20" opacity="0.16"/>
+
+  <!-- Top crown loop typical of a hand-crocheted kufi -->
+  <path d="M289 156 C289 136 311 136 311 156" fill="none" stroke="#1C1D20" stroke-width="6" stroke-linecap="round"/>
+  <path d="M289 156 C289 136 311 136 311 156" fill="none" stroke="#35363A" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Crocheted crown -->
+  <path d="M172 350 C166 288 172 222 206 188 C232 162 266 150 300 150 C334 150 368 162 394 188 C428 222 434 288 428 350 Z" fill="url(#dome-midnightblackkufi)"/>
+  <path d="M172 350 C166 288 172 222 206 188 C232 162 266 150 300 150 C334 150 368 162 394 188 C428 222 434 288 428 350 Z" fill="url(#stitch-midnightblackkufi)"/>
+  <path d="M206 250 C214 202 248 174 300 170" fill="none" stroke="#58595E" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+
+  <!-- Decorative band above the ribbed hem -->
+  <path d="M170 314 Q300 334 430 314" fill="none" stroke="#7A7B80" stroke-width="3" opacity="0.5"/>
+  <path d="M170 324 Q300 344 430 324" fill="none" stroke="#58595E" stroke-width="2.5" opacity="0.65"/>
+
+  <!-- Ribbed hem -->
+  <path d="M164 336 Q300 356 436 336 L431 404 Q300 424 169 404 Z" fill="url(#band-midnightblackkufi)" stroke="#1C1D20" stroke-width="2" stroke-opacity="0.4"/>
+  <path d="M164 336 Q300 356 436 336 L431 404 Q300 424 169 404 Z" fill="url(#stitch-midnightblackkufi)" opacity="0.55"/>
+  <path d="M180.9 344 C178.4 370 183.4 390 180.9 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M195.8 344 C193.3 370 198.3 390 195.8 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M210.7 344 C208.2 370 213.2 390 210.7 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M225.6 344 C223.1 370 228.1 390 225.6 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M240.4 344 C237.9 370 242.9 390 240.4 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M255.3 344 C252.8 370 257.8 390 255.3 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M270.2 344 C267.7 370 272.7 390 270.2 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M285.1 344 C282.6 370 287.6 390 285.1 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M300.0 344 C297.5 370 302.5 390 300.0 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M314.9 344 C312.4 370 317.4 390 314.9 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M329.8 344 C327.3 370 332.3 390 329.8 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M344.7 344 C342.2 370 347.2 390 344.7 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M359.6 344 C357.1 370 362.1 390 359.6 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M374.4 344 C371.9 370 376.9 390 374.4 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M389.3 344 C386.8 370 391.8 390 389.3 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M404.2 344 C401.7 370 406.7 390 404.2 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/><path d="M419.1 344 C416.6 370 421.6 390 419.1 412" fill="none" stroke="#7A7B80" stroke-width="2.3" stroke-linecap="round" opacity="0.42"/>
+  <path d="M172 344 Q300 364 428 344" fill="none" stroke="#58595E" stroke-width="2.5" opacity="0.6"/>
+  <path d="M171 404 Q300 424 429 404" fill="none" stroke="#1C1D20" stroke-width="2" opacity="0.35"/>
+
+  <path d="M116 516 h76" stroke="#35363A" stroke-width="1.5" stroke-opacity="0.25" stroke-linecap="round"/>
+  <path d="M408 516 h76" stroke="#35363A" stroke-width="1.5" stroke-opacity="0.25" stroke-linecap="round"/>
+</svg>
