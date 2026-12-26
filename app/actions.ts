@@ -1,13 +1,14 @@
 "use server";
 
-import { STANDARD_SHIPPING, getProductById } from "@/lib/products";
+import { getProductById } from "@/lib/products";
 import { listPromoCodes } from "@/lib/db";
 import type {
+  OrderConfirmation,
   CheckoutFormValues,
   CheckoutRequest,
-  OrderConfirmation,
   PlaceOrderResult,
 } from "@/lib/checkout";
+import type { OrderRow } from "@/lib/db";
 
 function validateForm(form: CheckoutFormValues): Record<string, string> {
   const errors: Record<string, string> = {};
@@ -77,7 +78,9 @@ export async function placeOrder(request: CheckoutRequest): Promise<PlaceOrderRe
     promoCode = code;
   }
 
-  const shipping = STANDARD_SHIPPING;
+  // Shipping cost comes from the settings table (default 250).
+  const { getShippingCost } = await import("@/lib/db");
+  const shipping = await getShippingCost();
   const total = Math.max(0, subtotal - discount) + shipping;
 
   const form = request.form;
@@ -97,6 +100,24 @@ export async function placeOrder(request: CheckoutRequest): Promise<PlaceOrderRe
     shipping,
     total,
   };
+
+  const { saveOrder } = await import("@/lib/db");
+  const orderRow: Omit<OrderRow, "id"> = {
+    orderNumber: order.orderNumber,
+    email: order.email,
+    fullName: order.fullName,
+    addressLine: order.addressLine,
+    cityLine: order.cityLine,
+    giftNote: order.giftNote,
+    lines: order.lines,
+    subtotal: order.subtotal,
+    discount: order.discount,
+    promoCode: order.promoCode,
+    shipping: order.shipping,
+    total: order.total,
+    createdAt: new Date().toISOString(),
+  };
+  await saveOrder(orderRow);
 
   return { ok: true, order };
 }

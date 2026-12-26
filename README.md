@@ -28,6 +28,17 @@ Open [http://localhost:3000](http://localhost:3000). The photo upload studio liv
 
 ### Promo codes
 Promo codes are stored in the Neon `promo_codes` table and managed on the `/studio` page: add a code with its percent discount, or delete a code. The cart and checkout show a "Have a promo code?" input that validates against the stored codes and applies the discount before shipping is added. A code carried over from the cart arrives on checkout via `?code=...`. Deleting a promo code removes it from Neon only; the order's discount is computed at checkout time.
+
+## Admin access
+The `/studio` page is admin-only. Create the admin account with:
+
+```bash
+DATABASE_URL="postgresql://..." node scripts/create-admin.mjs
+```
+
+This creates the user with email `admin@breezeweave.com` and password `Breezeweave123` (role `admin`). Any other visitor (no session cookie, or a `client`-role user) is redirected to `/`.
+
+To access `/studio`, the browser needs the session cookie `breezeweave-user` set to the admin user's id (httpOnly). A temporary signup page used to set this cookie during setup has been removed; set the cookie manually if needed.
 - Deleting a photo removes it from both Cloudinary and Neon.
 
 `.env.local` is gitignored. Never commit real credentials or prefix secret keys with `NEXT_PUBLIC_`.

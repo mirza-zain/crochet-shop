@@ -1,7 +1,7 @@
 "use client";
 
 import { useFormStatus } from "react-dom";
-import { deletePromoCode } from "@/app/studio/actions";
+import { deletePromoCode } from "@/app/admin/actions";
 
 function DeleteButton() {
   const { pending } = useFormStatus();

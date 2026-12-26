@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { addPromoCode, type PromoCodeState } from "@/app/studio/actions";
+import { addPromoCode, type PromoCodeState } from "@/app/admin/actions";
 
 const initialState: PromoCodeState = { status: "idle", message: "" };
 

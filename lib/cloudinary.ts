@@ -21,30 +21,22 @@ const ALLOWED_TYPES = new Set([
 export function getCloudinaryConfig() {
   return {
     cloudName: process.env.CLOUDINARY_CLOUD_NAME?.trim() || "",
+    uploadPreset: process.env.CLOUDINARY_UPLOAD_PRESET?.trim() || "",
     apiKey: process.env.CLOUDINARY_API_KEY?.trim() || "",
     apiSecret: process.env.CLOUDINARY_API_SECRET?.trim() || "",
-    folder: process.env.CLOUDINARY_FOLDER?.trim() || undefined,
   };
 }
 
 export function isCloudinaryConfigured(): boolean {
-  const { cloudName, apiKey, apiSecret } = getCloudinaryConfig();
-  return Boolean(cloudName && apiKey && apiSecret);
-}
-
-function signParams(params: Record<string, string>, apiSecret: string): string {
-  const toSign = Object.keys(params)
-    .sort()
-    .map((key) => `${key}=${params[key]}`)
-    .join("&");
-  return createHash("sha1").update(`${toSign}${apiSecret}`).digest("hex");
+  const { cloudName, uploadPreset } = getCloudinaryConfig();
+  return Boolean(cloudName && uploadPreset);
 }
 
 export async function uploadToCloudinary(file: File): Promise<CloudinaryUploadResult> {
-  const { cloudName, apiKey, apiSecret, folder } = getCloudinaryConfig();
-  if (!cloudName || !apiKey || !apiSecret) {
+  const { cloudName, uploadPreset } = getCloudinaryConfig();
+  if (!cloudName || !uploadPreset) {
     throw new Error(
-      "Cloudinary is not configured. Add CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET to .env.local."
+      "Cloudinary is not configured. Add CLOUDINARY_CLOUD_NAME and CLOUDINARY_UPLOAD_PRESET to .env.local."
     );
   }
 
@@ -55,20 +47,14 @@ export async function uploadToCloudinary(file: File): Promise<CloudinaryUploadRe
     throw new Error("Image must be between 1 byte and 10 MB.");
   }
 
-  const timestamp = Math.floor(Date.now() / 1000).toString();
-  const signatureParams: Record<string, string> = { timestamp };
-  if (folder) signatureParams.folder = folder;
-
+  // Unsigned upload via the configured upload preset.
   const body = new FormData();
   body.append(
     "file",
     new Blob([await file.arrayBuffer()], { type: file.type }),
     file.name || "studio-photo"
   );
-  body.append("api_key", apiKey);
-  body.append("timestamp", timestamp);
-  body.append("signature", signParams(signatureParams, apiSecret));
-  if (folder) body.append("folder", folder);
+  body.append("upload_preset", uploadPreset);
 
   const response = await fetch(
     `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`,
@@ -108,11 +94,12 @@ export async function deleteFromCloudinary(publicId: string): Promise<void> {
   if (!cloudName || !apiKey || !apiSecret) return;
 
   const timestamp = Math.floor(Date.now() / 1000).toString();
+  const toSign = `public_id=${publicId}&timestamp=${timestamp}`;
   const body = new FormData();
   body.append("public_id", publicId);
   body.append("api_key", apiKey);
   body.append("timestamp", timestamp);
-  body.append("signature", signParams({ public_id: publicId, timestamp }, apiSecret));
+  body.append("signature", createHash("sha1").update(`${toSign}${apiSecret}`).digest("hex"));
 
   await fetch(
     `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/destroy`,

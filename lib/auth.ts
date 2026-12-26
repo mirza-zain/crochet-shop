@@ -1,0 +1,17 @@
+import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+
+export async function hashPassword(password: string): Promise<string> {
+  const salt = randomBytes(16).toString("hex");
+  const hash = scryptSync(password, salt, 64).toString("hex");
+  return `${salt}:${hash}`;
+}
+
+export function verifyPassword(password: string, stored: string): boolean {
+  const [salt, hash] = stored.split(":");
+  if (!salt || !hash) return false;
+  const expected = Buffer.from(hash, "hex");
+  const candidate = scryptSync(password, salt, expected.length);
+  return (
+    candidate.length === expected.length && timingSafeEqual(candidate, expected)
+  );
+}
